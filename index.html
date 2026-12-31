@@ -1636,6 +1636,7 @@ function sProcess(){
   for(const f of sFiles){
     for(const row of f.data){
       if(!String(row['소속']||'').trim())continue;
+      if(String(row['상태']||'').trim()!=='미처리')continue;
       let d=f.type==='생보'?(String(row['담당자']||'').trim()||String(row['설계사']||'').trim()):String(row['설계사']||'').trim();
       let ins=String(row['보험사']||'').trim();
       let prod=String(row['보험사 상품명']||row['상품명']||'').trim();
