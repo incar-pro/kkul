@@ -1107,9 +1107,10 @@ function downloadExcel() {
   if (!dataRows.length) return;
 
   const title = document.getElementById('resultTitle').textContent;
-  const ws_data = [['상태','이름','직급','사원번호','소속','생년월일','폰번호','메모']];
+  const ws_data = [['담당자','상태','이름','직급','사원번호','소속','생년월일','폰번호','메모']];
   dataRows.forEach(r => {
     ws_data.push([
+      (MANAGER_MAP[r.소속] || ''),
       r.등록구분 || (r.매칭 ? '' : '미매칭'),
       r.이름 || '',
       r.직급 || '',
@@ -1126,7 +1127,7 @@ function downloadExcel() {
 
   // 컬럼 너비 설정
   ws['!cols'] = [
-    {wch:8},{wch:10},{wch:10},{wch:12},{wch:22},{wch:14},{wch:16},{wch:30}
+    {wch:14},{wch:8},{wch:10},{wch:10},{wch:12},{wch:22},{wch:14},{wch:16},{wch:30}
   ];
 
   XLSX.utils.book_append_sheet(wb, ws, '조회결과');
